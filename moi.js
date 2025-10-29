@@ -1,0 +1,36 @@
+// // importer la bibliothèque prompot-sync
+// const prompt = require('prompt-sync')();
+// // main fonction qui calcule le nombre minimale de mouvements
+// function ascenseur(){
+//     let nomber = Number(prompt("Enter un étage :"));
+//     let nomber_mouvment ;
+//     // verifer si le nombre est pair
+//     if(nomber % 2 == 0){
+//         nomber_mouvment = nomber / 2
+//     }
+//     // si non
+//     else{
+//         nomber_mouvment=((nomber + 1)/2)+1
+//     }
+//     console.log(`le nombre minimal de mouvements nécessaires pour atteindre l'étage ${nomber} est : ${nomber_mouvment}`)
+// }
+// ascenseur();
+
+
+const prompt = require('prompt-sync')();
+console.log("Toujours exactement un nombre qui apparaît un nombre impair de fois  !!!!!\n Entrer tous les nombres séparer par , ex : 1,2,4,1,2,4,2 ");
+let nubmers = prompt("Entrer un tableau de nombres :");
+nubmers = nubmers.split(",").map(Number);
+for(let i = 0 ; i < nubmers.length ; i++){
+    let number = nubmers[i];
+    let compteur = 0;
+    for(let j = 0 ; j < nubmers.length; j++){
+        if(number == nubmers[j] ){
+            compteur +=1
+        }
+    }
+    if(compteur % 2 != 0){
+        console.log(`${number} apparaît  impair de fois `);
+        return
+    }
+}
